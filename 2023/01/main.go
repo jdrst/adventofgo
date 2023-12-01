@@ -22,27 +22,59 @@ func sumCalibrationValuesFrom(lines util.Lines) int {
 	return sum
 }
 
+var digitStrings = [9]string{"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
+
 func replaceStringDigits(lines util.Lines) util.Lines {
 	res := make([]util.Line, len(lines))
-	r := strings.NewReplacer("twone", "21", "eightwo", "82", "oneight", "18", "one", "1", "two", "2", "three", "3", "four", "4", "five", "5", "six", "6", "seven", "7", "eight", "8", "nine", "9")
 	for i, line := range lines {
-		res[i] = util.Line(r.Replace(string(line)))
+		res[i] = line
+		for {
+			if isDigit(line[0]) {
+				break
+			}
+			for j, pf := range digitStrings {
+				if strings.HasPrefix(string(line), pf) {
+					res[i] = util.Line(strings.Replace(string(line), pf, fmt.Sprint(j+1), 1))
+					goto fromEnd
+				}
+			}
+			line = line[1:]
+		}
+	fromEnd:
+		for {
+			if isDigit(line[len(line)-1]) {
+				break
+			}
+			for j, pf := range digitStrings {
+				if strings.HasSuffix(string(line), pf) {
+					res[i] = util.Line(strings.TrimRight(string(res[i]), pf))
+					res[i] += util.Line(fmt.Sprint(j + 1))
+					goto next
+				}
+			}
+			line = line[:len(line)-1]
+		}
+	next:
 	}
 	return res
+}
+
+func isDigit(char byte) bool {
+	return char > 47 && char < 58
 }
 
 func getCalibrationValueFrom(line string) int {
 	res := 0
 	max := len(line)
 	for i := 0; i < max; i++ {
-		if line[i] > 47 && line[i] < 58 {
+		if isDigit(line[i]) {
 			res += int(line[i]) - 48
 			break
 		}
 	}
 	res *= 10
 	for i := max - 1; i >= 0; i-- {
-		if line[i] > 47 && line[i] < 58 {
+		if isDigit(line[i]) {
 			res += int(line[i]) - 48
 			break
 		}
