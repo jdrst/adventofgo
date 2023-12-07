@@ -66,10 +66,7 @@ func (hs Hands) Less(i, j int) bool {
 		for k, c := range hs[i].Cards {
 			other := hs[j].Cards[k]
 			if byte(c) != other {
-				if CardTypeFrom(byte(c)) > CardTypeFrom(other) {
-					return true
-				}
-				return false
+				return CardTypeFrom(byte(c)) > CardTypeFrom(other)
 			}
 		}
 		return false
@@ -93,10 +90,7 @@ func (hs JokerHands) Less(i, j int) bool {
 				if otherCardType == J {
 					otherCardType = Two + 1
 				}
-				if currentCardType > otherCardType {
-					return true
-				}
-				return false
+				return currentCardType > otherCardType
 			}
 		}
 		return false
