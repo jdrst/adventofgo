@@ -119,9 +119,9 @@ func isReflectionLine(line int, pattern []string) bool {
 
 func findReflectionWithSmudge(pattern []string) (int, bool) {
 	for i := 1; i < len(pattern); i++ {
-		hasFix := difference(pattern[i], pattern[i-1]) == 1
-		if pattern[i] == pattern[i-1] || hasFix {
-			if isReflectionLineWithSmudge(i, pattern, hasFix) {
+		diff := difference(pattern[i], pattern[i-1])
+		if pattern[i] == pattern[i-1] || diff == 1 {
+			if isReflectionLineWithSmudge(i, pattern, diff) {
 				return i, true
 			}
 		}
@@ -129,19 +129,15 @@ func findReflectionWithSmudge(pattern []string) (int, bool) {
 	return 0, false
 }
 
-func isReflectionLineWithSmudge(line int, pattern []string, hasFix bool) bool {
+func isReflectionLineWithSmudge(line int, pattern []string, diff int) bool {
 	toCheck := min(len(pattern)-line, line)
 	for i := 1; i < toCheck; i++ {
-		if hasFix && pattern[line+i] != pattern[line-1-i] {
+		diff += difference(pattern[line+i], pattern[line-1-i])
+		if diff > 1 {
 			return false
 		}
-		//wtf, i don't understand my own solution..
-		//we should be able to cancel here if the diff is not 1 or 0 but if we do the result is wrong
-		if !hasFix {
-			hasFix = difference(pattern[line+i], pattern[line-1-i]) == 1
-		}
 	}
-	return hasFix
+	return diff == 1
 }
 
 func min(a, b int) int {
