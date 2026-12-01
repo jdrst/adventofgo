@@ -19,3 +19,11 @@
 
 ### within day
 `go run .`
+
+## Get input:
+
+_this requires the session to be in `cli/session.txt`_  
+_run from within the cli folder_
+
+`go run . <year> <day>`
+
