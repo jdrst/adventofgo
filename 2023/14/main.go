@@ -114,7 +114,7 @@ func tiltSouth(rocks [][]byte) {
 }
 
 func tiltEast(rocks [][]byte) {
-	for y := 0; y < len(rocks); y++ {
+	for y := range rocks {
 		for x := len(rocks[0]) - 2; x >= 0; x-- {
 			if rocks[y][x] == 'O' {
 				n := x + 1
@@ -129,7 +129,7 @@ func tiltEast(rocks [][]byte) {
 }
 
 func tiltWest(rocks [][]byte) {
-	for y := 0; y < len(rocks); y++ {
+	for y := range rocks {
 		for x := 1; x < len(rocks[0]); x++ {
 			if rocks[y][x] == 'O' {
 				n := x - 1

@@ -34,7 +34,7 @@ func partTwo(file util.File) int {
 func enhanceXTimes(x int, image [][]bool, algorithm string) int {
 	isAlternating := algorithm[0] == '#' && algorithm[len(algorithm)-1] == '.'
 
-	for i := 0; i < x; i++ {
+	for i := range x {
 		image = enhance(image, algorithm, isAlternating && i%2 == 1)
 	}
 

@@ -14,14 +14,14 @@ func (pq prioQueue) Swap(i, j int) {
 	pq[j].index = j
 }
 
-func (pq *prioQueue) Push(new interface{}) {
+func (pq *prioQueue) Push(new any) {
 	n := len(*pq)
 	item := new.(*node)
 	item.index = n
 	*pq = append(*pq, item)
 }
 
-func (pq *prioQueue) Pop() interface{} {
+func (pq *prioQueue) Pop() any {
 	old := *pq
 	n := len(old)
 	item := old[n-1]

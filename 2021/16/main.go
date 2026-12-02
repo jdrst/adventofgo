@@ -75,7 +75,7 @@ func toBinaryString(str string) string {
 	}
 	s := make([]byte, len(decoded)*8)
 	for i, b := range decoded {
-		for j := 0; j < 8; j++ {
+		for j := range 8 {
 			s[i*8+j] = b>>uint(7-j)&0x01 + '0'
 		}
 	}

@@ -55,7 +55,7 @@ func wireToPointsWithSteps(wire []string) map[Point]int {
 		direction := rune(w[0])
 		delta := deltaFrom(direction)
 		amount := util.ToInt(w[1:])
-		for i := 0; i < amount; i++ {
+		for range amount {
 			steps++
 			currPos.x += delta.x
 			currPos.y += delta.y

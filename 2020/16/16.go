@@ -2,7 +2,8 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
+
 	"strconv"
 	"strings"
 )
@@ -126,7 +127,7 @@ func findExactRulePositions(rules map[string]rule) map[string]rule {
 }
 
 func parseInput() []byte {
-	input, err := ioutil.ReadFile("input.txt")
+	input, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic(err)
 	}

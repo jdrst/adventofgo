@@ -23,8 +23,8 @@ func partOne(file util.File) int {
 
 	for i, l := range lines {
 		sublines[i] = l.SubSplitWith(" | ")
-		digits := strings.Fields(string(sublines[i][1]))
-		for _, d := range digits {
+		digits := strings.FieldsSeq(string(sublines[i][1]))
+		for d := range digits {
 			if len(d) == 2 || len(d) == 3 || len(d) == 4 || len(d) == 7 {
 				sum++
 			}
@@ -152,26 +152,26 @@ func mapOutputs(outputs []string, mapping map[int]string) []string {
 }
 
 func getDigit(s string, mapping map[int]string) string {
-	result := ""
+	var result strings.Builder
 	for _, c := range s {
-		result += mapping[int(c)]
+		result.WriteString(mapping[int(c)])
 	}
-	return result
+	return result.String()
 }
 
 func getValue(segments []string) int {
 	var displayDigits map[string]string = map[string]string{"abcefg": "0", "cf": "1", "acdeg": "2", "acdfg": "3", "bcdf": "4", "abdfg": "5", "abdefg": "6", "acf": "7", "abcdefg": "8", "abcdfg": "9"}
-	stringResult := ""
+	var stringResult strings.Builder
 next:
 	for _, s := range segments {
 		for k, v := range displayDigits {
 			if isInAnyOrder(s, k) {
-				stringResult += v
+				stringResult.WriteString(v)
 				continue next
 			}
 		}
 	}
-	res, err := strconv.Atoi(stringResult)
+	res, err := strconv.Atoi(stringResult.String())
 	if err != nil {
 		log.Fatal("getValue can't convert")
 	}

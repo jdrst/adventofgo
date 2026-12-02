@@ -2,13 +2,14 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
+
 	"strconv"
 	"strings"
 )
 
 func parseInput() []byte {
-	input, err := ioutil.ReadFile("input.txt")
+	input, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -80,21 +81,21 @@ func part2(lines []string) uint64 {
 
 func permutate(address uint64, mask string) []uint64 {
 	resAsStr := []string{""}
-	appliedMask := ""
+	var appliedMask strings.Builder
 	bitAddress := strconv.FormatUint(address, 2)
 	for i, j := len(mask)-1, len(bitAddress)-1; i >= 0; i, j = i-1, j-1 {
 		if mask[i] == '0' && j >= 0 {
-			appliedMask += string(bitAddress[j])
+			appliedMask.WriteString(string(bitAddress[j]))
 		} else {
-			appliedMask += string(mask[i])
+			appliedMask.WriteString(string(mask[i]))
 		}
 	}
-	for _, c := range appliedMask {
+	for _, c := range appliedMask.String() {
 		currentLength := len(resAsStr)
 		switch c {
 		case 'X':
 			resAsStr = append(resAsStr, resAsStr...)
-			for i := 0; i < currentLength; i++ {
+			for i := range currentLength {
 				resAsStr[i] = resAsStr[i] + "0"
 			}
 			for i := currentLength; i < len(resAsStr); i++ {

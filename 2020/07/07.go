@@ -2,20 +2,21 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
+
 	"strconv"
 	"strings"
 )
 
 func main() {
-	input, err := ioutil.ReadFile("input.txt")
+	input, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic(err)
 	}
 	bags := make(map[string]map[string]int)
 
-	lines := strings.Split(string(input), "\r\n")
-	for _, currentBag := range lines {
+	lines := strings.SplitSeq(string(input), "\r\n")
+	for currentBag := range lines {
 		f := strings.Fields(currentBag)
 		color := strings.Join(f[0:2], " ")
 		bagsWithAmounts := make(map[string]int)

@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"strings"
 
 	"github.com/jdrst/adventofgo/util"
@@ -58,13 +59,11 @@ func partTwo(file util.File) int {
 	}
 
 	paths := make(map[util.Point]bool)
-	for k, v := range area {
-		paths[k] = v
-	}
+	maps.Copy(paths, area)
 
 	// printMap(lines, area, len(lines[0]), len(lines))
 	sum := 0
-	for y := 0; y < len(lines); y++ {
+	for y := range lines {
 		for x := 0; x < len(lines[0]); x++ {
 			current := util.Point{
 				X: x,

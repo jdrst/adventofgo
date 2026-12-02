@@ -1,6 +1,8 @@
 package main
 
 import (
+	"slices"
+
 	"github.com/jdrst/adventofgo/util"
 )
 
@@ -83,10 +85,5 @@ loop:
 }
 
 func hasAlreadyVisited(path []string, next string) bool {
-	for _, c := range path {
-		if next == c {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(path, next)
 }

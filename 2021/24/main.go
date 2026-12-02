@@ -87,7 +87,7 @@ func toInt(sol [14]int) int {
 func parseInstructions(lines util.Lines) [14]instruction {
 	res := [14]instruction{}
 	aLnNum, bLnNum, cLnNum := 4, 5, 15
-	for i := 0; i < 14; i++ {
+	for i := range 14 {
 		aLn := lines[aLnNum].SubSplitWith(" ")
 		bLn := lines[bLnNum].SubSplitWith(" ")
 		cLn := lines[cLnNum].SubSplitWith(" ")

@@ -142,7 +142,7 @@ func partTwo(file util.File) int {
 	}
 	max := 0
 
-	for y := 0; y < len(grid); y++ {
+	for y := range grid {
 		light.Position.Y = y
 		energized := make(map[util.Point]bool, 0)
 		visited := make(map[Light]bool, 0)
@@ -156,7 +156,7 @@ func partTwo(file util.File) int {
 
 	light.Position.X = len(grid[0])
 	light.Direction = L
-	for y := 0; y < len(grid); y++ {
+	for y := range grid {
 		light.Position.Y = y
 		energized := make(map[util.Point]bool, 0)
 		visited := make(map[Light]bool, 0)

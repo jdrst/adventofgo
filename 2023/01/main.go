@@ -66,7 +66,7 @@ func isDigit(char byte) bool {
 func getCalibrationValueFrom(line string) int {
 	res := 0
 	max := len(line)
-	for i := 0; i < max; i++ {
+	for i := range max {
 		if isDigit(line[i]) {
 			res += int(line[i]) - 48
 			break

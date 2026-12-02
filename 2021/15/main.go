@@ -68,8 +68,8 @@ func makeCavern(lines util.Lines) [][]int {
 
 	height := len(lines)
 	width := len(lines[0])
-	for multX := 0; multX < 5; multX++ {
-		for multY := 0; multY < 5; multY++ {
+	for multX := range 5 {
+		for multY := range 5 {
 			if multX == 0 && multY == 0 {
 				continue
 			}

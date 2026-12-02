@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"sort"
+	"slices"
 
 	"github.com/jdrst/adventofgo/util"
 )
@@ -66,7 +66,7 @@ next:
 		}
 		score = append(score, currentscore)
 	}
-	sort.Slice(score, func(i, j int) bool { return score[i] < score[j] })
+	slices.Sort(score)
 	return score[len(score)/2]
 }
 

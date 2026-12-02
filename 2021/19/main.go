@@ -193,7 +193,7 @@ func rotateUntil(comparison, from, to vector, beacons []vector) (vector, []vecto
 		return from, beacons
 	}
 	nFrom, nTo, nBeacons := from, to, beacons
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		nFrom, nTo, nBeacons = rotateY(nFrom, 90), rotateY(nTo, 90), rotatePoints(nBeacons, 90, rotateY)
 		if nFrom.minus(nTo) == comparison {
 			return nFrom, nBeacons
@@ -203,7 +203,7 @@ func rotateUntil(comparison, from, to vector, beacons []vector) (vector, []vecto
 	if nFrom.minus(nTo) == comparison {
 		return nFrom, nBeacons
 	}
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		nFrom, nTo, nBeacons = rotateY(nFrom, 90), rotateY(nTo, 90), rotatePoints(nBeacons, 90, rotateY)
 		if nFrom.minus(nTo) == comparison {
 			return nFrom, nBeacons
@@ -213,7 +213,7 @@ func rotateUntil(comparison, from, to vector, beacons []vector) (vector, []vecto
 	if nFrom.minus(nTo) == comparison {
 		return nFrom, nBeacons
 	}
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		nFrom, nTo, nBeacons = rotateY(nFrom, 90), rotateY(nTo, 90), rotatePoints(nBeacons, 90, rotateY)
 		if nFrom.minus(nTo) == comparison {
 			return nFrom, nBeacons
@@ -223,7 +223,7 @@ func rotateUntil(comparison, from, to vector, beacons []vector) (vector, []vecto
 	if nFrom.minus(nTo) == comparison {
 		return nFrom, nBeacons
 	}
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		nFrom, nTo, nBeacons = rotateY(nFrom, 90), rotateY(nTo, 90), rotatePoints(nBeacons, 90, rotateY)
 		if nFrom.minus(nTo) == comparison {
 			return nFrom, nBeacons
@@ -233,7 +233,7 @@ func rotateUntil(comparison, from, to vector, beacons []vector) (vector, []vecto
 	if nFrom.minus(nTo) == comparison {
 		return nFrom, nBeacons
 	}
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		nFrom, nTo, nBeacons = rotateY(nFrom, 90), rotateY(nTo, 90), rotatePoints(nBeacons, 90, rotateY)
 		if nFrom.minus(nTo) == comparison {
 			return nFrom, nBeacons
@@ -243,7 +243,7 @@ func rotateUntil(comparison, from, to vector, beacons []vector) (vector, []vecto
 	if nFrom.minus(nTo) == comparison {
 		return nFrom, nBeacons
 	}
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		nFrom, nTo, nBeacons = rotateY(nFrom, 90), rotateY(nTo, 90), rotatePoints(nBeacons, 90, rotateY)
 		if nFrom.minus(nTo) == comparison {
 			return nFrom, nBeacons
@@ -310,11 +310,4 @@ func (a vector) minus(b vector) vector {
 
 func (a vector) taxicab(b vector) distance {
 	return distance{from: a, to: b, value: util.Delta(a.x, b.x) + util.Delta(a.y, b.y) + util.Delta(a.z, b.z)}
-}
-
-func max(a, b int) int {
-	if a > b {
-		return a
-	}
-	return b
 }

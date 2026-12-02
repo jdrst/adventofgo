@@ -41,8 +41,8 @@ func partTwo(file util.File) int {
 	lines := file.AsLines()
 
 	max := math.MinInt
-	for i := 0; i < len(lines); i++ {
-		for j := 0; j < len(lines); j++ {
+	for i := range lines {
+		for j := range lines {
 			if j == i {
 				continue
 			}
@@ -58,8 +58,8 @@ func partTwo(file util.File) int {
 			}
 		}
 	}
-	for i := 0; i < len(lines); i++ {
-		for j := 0; j < len(lines); j++ {
+	for i := range lines {
+		for j := range lines {
 			if j == i {
 				continue
 			}

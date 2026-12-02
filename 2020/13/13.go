@@ -2,17 +2,18 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
-	"math/big"
+	"os"
+
+	"github.com/deanveloper/modmath/v1/bigmod"
 	"math"
+	"math/big"
 	"sort"
 	"strconv"
 	"strings"
-	"github.com/deanveloper/modmath/v1/bigmod"
 )
 
 func parseInput() []byte {
-	input, err := ioutil.ReadFile("input.txt")
+	input, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -36,12 +37,12 @@ func main() {
 	bestWaitTime, bestBusline := math.MaxInt64, 0
 	for _, busline := range offsets {
 		waitTime := busline - departure%busline
-		if(waitTime < bestWaitTime) {
+		if waitTime < bestWaitTime {
 			bestWaitTime = waitTime
 			bestBusline = busline
 		}
 	}
-	fmt.Println(bestWaitTime*bestBusline)
+	fmt.Println(bestWaitTime * bestBusline)
 
 	crtMat := makeCrtMat(offsets)
 	fmt.Println(bigmod.SolveCrtMany(crtMat))

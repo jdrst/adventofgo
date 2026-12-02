@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -63,8 +64,8 @@ func nextValuesFor(line string) (int, int) {
 	}
 
 	before, next := 0, 0
-	for i := len(diffs) - 1; i >= 0; i-- {
-		current := diffs[i]
+	for _, current := range slices.Backward(diffs) {
+
 		next = next + current[len(current)-1]
 		before = current[0] - before
 	}

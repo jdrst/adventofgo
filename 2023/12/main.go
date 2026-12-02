@@ -141,14 +141,14 @@ func sumOf(sizes []int) int {
 func foldRecord(line util.Line) util.Line {
 	s := strings.Split(string(line), " ")
 	sb := strings.Builder{}
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		sb.WriteString(s[0])
 		if i < 4 {
 			sb.WriteRune('?')
 		}
 	}
 	sb.WriteRune(' ')
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		sb.WriteString(s[1])
 		if i < 4 {
 			sb.WriteRune(',')

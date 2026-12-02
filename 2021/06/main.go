@@ -22,7 +22,7 @@ func lanternfishSpawnedAfter(days int, file util.File) int {
 		birthingFish[a]++
 	}
 
-	for i := 0; i < days; i++ {
+	for i := range days {
 		newBirthingFish[i%9], birthingFish[i%7] = birthingFish[i%7]+newBirthingFish[i%9], birthingFish[i%7]+newBirthingFish[i%9]
 	}
 

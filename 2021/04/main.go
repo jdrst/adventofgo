@@ -87,7 +87,7 @@ nextRow:
 		}
 		return true
 	cols:
-		for j := 0; j < len(b); j++ {
+		for j := range len(b) {
 			if !b[j][i].marked {
 				continue nextRow
 			}

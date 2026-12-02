@@ -2,16 +2,17 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
+
 	"strings"
 )
 
 func main() {
-	input, err := ioutil.ReadFile("input.txt")
+	input, err := os.ReadFile("input.txt")
 	handle(err)
 	validPasswords, validPasswordsNewPolicy := 0, 0
 
-	for _, line := range strings.Split(strings.TrimSpace(string(input)), "\r\n") {
+	for line := range strings.SplitSeq(strings.TrimSpace(string(input)), "\r\n") {
 		var password string
 		var firstNum, secondNum int
 		var char byte

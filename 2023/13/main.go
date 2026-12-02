@@ -62,7 +62,7 @@ func rotate(pattern []string) []string {
 	res := make([]string, 0)
 	sb := strings.Builder{}
 	for i := 0; i < len(pattern[0]); i++ {
-		for j := 0; j < len(pattern); j++ {
+		for j := range pattern {
 			sb.WriteByte(pattern[j][i])
 		}
 		res = append(res, reverse(sb.String()))
@@ -138,11 +138,4 @@ func isReflectionLineWithSmudge(line int, pattern []string, diff int) bool {
 		}
 	}
 	return diff == 1
-}
-
-func min(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
 }

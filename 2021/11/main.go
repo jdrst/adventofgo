@@ -29,7 +29,7 @@ func partOne(file util.File) int {
 		}
 	}
 	flashes := 0
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		flashes += doStep(octopuses)
 	}
 	return flashes

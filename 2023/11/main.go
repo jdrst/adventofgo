@@ -70,7 +70,7 @@ func sumOfShortestPaths(galaxies []util.Point) int {
 func expandingRowsAndCols(universe util.Lines) ([]int, []int) {
 	rows := make([]int, 0)
 	cols := make([]int, 0)
-	for i := 0; i < len(universe); i++ {
+	for i := range universe {
 		if strings.ContainsRune(string(universe[i]), '#') {
 			continue
 		}
@@ -79,7 +79,7 @@ func expandingRowsAndCols(universe util.Lines) ([]int, []int) {
 
 next:
 	for i := 0; i < len(universe[0]); i++ {
-		for j := 0; j < len(universe); j++ {
+		for j := range universe {
 			if universe[j][i] != '.' {
 				continue next
 			}

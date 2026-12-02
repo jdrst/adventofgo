@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"unicode"
 
 	"github.com/jdrst/adventofgo/util"
@@ -82,8 +83,6 @@ func allPossiblePathsOneDoubleVisit(exits map[string][]string, currentCave strin
 
 func copyMap(visits map[string]int) map[string]int {
 	res := make(map[string]int, len(visits))
-	for k, v := range visits {
-		res[k] = v
-	}
+	maps.Copy(res, visits)
 	return res
 }

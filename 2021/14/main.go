@@ -35,7 +35,7 @@ func polymerizate(file util.File, steps int) int {
 		pairs[string(template[i])+string(template[i+1])]++
 	}
 
-	for i := 0; i < steps; i++ {
+	for range steps {
 		newPairs := map[string]int{}
 		for k, v := range pairs {
 			newPairs[string(k[0])+rules[k]] += v

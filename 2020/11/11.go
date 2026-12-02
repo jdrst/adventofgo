@@ -2,7 +2,8 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
+
 	"strings"
 )
 
@@ -135,7 +136,7 @@ func (seats *seatLayout) occupied() int {
 }
 
 func parseInput() []byte {
-	input, err := ioutil.ReadFile("input.txt")
+	input, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic(err)
 	}
