@@ -27,14 +27,14 @@ func TestPartTwo(t *testing.T) {
 
 func BenchmarkPartOne(b *testing.B) {
 	input := util.ReadFile("input.txt")
-	for n := 0; n < b.N; n++ {
+	for b.Loop() {
 		partOne(input)
 	}
 }
 
 func BenchmarkPartTwo(b *testing.B) {
 	input := util.ReadFile("input.txt")
-	for n := 0; n < b.N; n++ {
+	for b.Loop() {
 		partTwo(input)
 	}
 }

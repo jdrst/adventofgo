@@ -1,6 +1,6 @@
 module github.com/jdrst/adventofgo
 
-go 1.17
+go 1.27
 
 require (
 	github.com/deanveloper/modmath v0.0.0-20230416202914-4f794366368d
