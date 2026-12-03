@@ -118,42 +118,44 @@ func writeFiles(year, day int) error {
 		fmt.Println("Found no 'session.txt'. Skipping getting the input")
 		return nil
 	}
+
 	session, err := os.ReadFile(sF)
 	if err != nil {
 		return fmt.Errorf("Error reading session.txt:\n  %s", err)
 	}
 
-	if !pathExists(input) {
-		fmt.Printf("%v does not exist. Getting it.", input)
-		i, err := getInput(year, day, strings.Trim(string(session), " \r\n"))
-		if err != nil {
-			return fmt.Errorf("Error getting input:\n  %s", err)
-		}
-		err = os.WriteFile(input, i, 0644)
-		if err != nil {
-			return fmt.Errorf("Error writing input:\n  %s", err)
-		}
-	} else {
+	if pathExists(input) {
 		fmt.Printf("%v already exists. Skipping.\n", input)
+		return nil
 	}
 
+	fmt.Printf("%v does not exist. Getting it.", input)
+	i, err := getInput(year, day, strings.Trim(string(session), " \r\n"))
+	if err != nil {
+		return fmt.Errorf("Error getting input:\n  %s", err)
+	}
+	err = os.WriteFile(input, i, 0644)
+	if err != nil {
+		return fmt.Errorf("Error writing input:\n  %s", err)
+	}
 	return nil
 }
 
 func copyFileIfNotExist(source string, target string) error {
-	if !pathExists(target) {
-		fmt.Printf("%v does not exist. Creating from %v.\n", target, source)
-		s, err := os.ReadFile(source)
-		if err != nil {
-			return fmt.Errorf("Error reading %v: %v", source, err)
-		}
-
-		err = os.WriteFile(target, s, 0644)
-		if err != nil {
-			return fmt.Errorf("Error writing %v: %v", target, err)
-		}
-	} else {
+	if pathExists(target) {
 		fmt.Printf("%v already exists. Skipping.\n", target)
+		return nil
+	}
+
+	fmt.Printf("%v does not exist. Creating from %v.\n", target, source)
+	s, err := os.ReadFile(source)
+	if err != nil {
+		return fmt.Errorf("Error reading %v: %v", source, err)
+	}
+
+	err = os.WriteFile(target, s, 0644)
+	if err != nil {
+		return fmt.Errorf("Error writing %v: %v", target, err)
 	}
 	return nil
 }
